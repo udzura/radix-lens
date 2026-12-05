@@ -1,36 +1,38 @@
 # Radix Lens
 
-Web ページで整数を選択すると、その場で二進数・十進数・十六進数を見比べられる Chrome 拡張です。8 ビットの値は、ビット番号を見ながら区切り方を変えられます。
+[日本語](README.ja.md)
 
-<img src="preview.png" alt="GitHub で 0x21 を選択して 00 10 0001 と 33 を表示した例" width="404">
+Radix Lens is a Chrome extension that shows the binary, decimal, and hexadecimal forms of an integer as soon as you select it on a web page. For 8-bit values, you can see the bit positions and change how the bits are grouped.
 
-## Chrome で試す
+<img src="preview.png" alt="Selecting 0x21 on GitHub shows 00 10 0001 in binary and 33 in decimal" width="404">
 
-1. `chrome://extensions` を開き、デベロッパー モードを有効にします。
-2. 「パッケージ化されていない拡張機能を読み込む」を押し、このリポジトリの `extension` フォルダを選びます。
-3. GitHub のページを再読み込みして、数値をダブルクリックするかドラッグで選択します。たとえば [zeppatch の CPU 実装](https://github.com/udzura/zeppatch/blob/4602c58fa384ecebddf22bd7b53f95c485006f08/lib/zeppatch/cpu.rb#L41) にある `0x21` を選んでみてください。
+## Try it in Chrome
 
-`github.com` では自動で有効になります。ほかの通常の Web ページでは、Chrome の拡張機能メニューで Radix Lens をクリックすると、そのページで使えます。ポップアップは Esc または × で閉じられます。
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `extension` folder in this repository.
+3. Reload a GitHub page, then double-click a number or drag to select it. Try selecting `0x21` in [zeppatch’s CPU implementation](https://github.com/udzura/zeppatch/blob/4602c58fa384ecebddf22bd7b53f95c485006f08/lib/zeppatch/cpu.rb#L41).
 
-## ビットの区切りを変える
+Radix Lens is automatically enabled on `github.com`. On other web pages, click Radix Lens in Chrome’s Extensions menu to enable it on the current page. Press Esc or click × to close the popup.
 
-| ボタン | `0x21` の表示 | 使いどころ |
+## Change the bit grouping
+
+| Button | Binary display for `0x21` | Use it to |
 | --- | --- | --- |
-| `4+4` | `0010 0001` | 十六進数の各桁を読む |
-| `2+3+3` | `00 100 001` | 転送先・転送元に 3 ビットずつ使う命令を読む |
-| `2+2+4` | `00 10 0001` | レジスタペアを 2 ビットで指定する命令を読む |
+| `4+4` | `0010 0001` | Read each hexadecimal digit |
+| `2+3+3` | `00 100 001` | Read instructions with 3-bit destination and source fields |
+| `2+2+4` | `00 10 0001` | Read instructions with a 2-bit register pair field |
 
-Z80 の `0x21` は `LD HL, nn` です。`2+2+4` にすると、HL を選ぶビット 5・4 の `10` が見えます。区切り方は手動で選び、同じページで次に選ぶ値にも引き継ぎます。
+On the Z80, opcode `0x21` is `LD HL, nn`. With `2+2+4` grouping, bits 5 and 4 form the field `10`, which selects HL. The grouping you choose also applies to the next value you select on the same page.
 
-## 対応する値と権限
+## Supported values and permissions
 
-- `33`、`0x21`、`0b00_10_0001` のような符号なし整数を 1 個選択します。接頭辞のない数字は十進数として扱います。
-- 最大 64 ビットまで対応します。二進数・十六進数に付けた先頭のゼロを含め、表示幅を 8 ビット単位にそろえます。たとえば `0x0021` は 16 ビットです。16 ビット以上は 4 ビットずつ区切ります。
-- 選択した文字列の変換はブラウザ内で行います。外部への送信や履歴の保存はありません。パスワード欄を含む入力欄と編集中のテキストは対象外です。
-- GitHub 以外では `activeTab` と `scripting` を使って、クリックしたタブのメインフレームで拡張を有効にします。Chrome の設定画面など、拡張の実行が制限されているページは対象外です。
+- Select one unsigned integer such as `33`, `0x21`, or `0b00_10_0001`. Numbers without a prefix are treated as decimal.
+- Values up to 64 bits are supported. Leading zeros in binary and hexadecimal literals count toward the display width, which is rounded up to a multiple of 8 bits. For example, `0x0021` is displayed as 16 bits. At widths of 16 bits or more, binary digits are displayed in groups of four.
+- Conversion runs locally in your browser. Radix Lens never sends the selected text or saves a history. Input fields, including password fields, and editable text are excluded.
+- Outside GitHub, Radix Lens uses `activeTab` and `scripting` to run in the main frame of the current tab when you click the extension. It is unavailable on pages where Chrome restricts extensions, such as Chrome settings.
 
-## 開発
+## Development
 
-ビルドや依存パッケージのインストールは不要です。変換処理のテストはリポジトリのルートで `node --test` を実行します。
+No build step or dependency installation is required. Run `node --test` from the repository root to test integer conversion.
 
-拡張を変更したら、`chrome://extensions` で Radix Lens を再読み込みし、テストするページも再読み込みしてください。
+After making changes, reload Radix Lens at `chrome://extensions`, then reload the page you’re testing on.
