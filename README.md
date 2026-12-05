@@ -1,6 +1,6 @@
 # Radix Lens
 
-[日本語](README.ja.md)
+[日本語](README.ja.md) · [Privacy policy](PRIVACY.md)
 
 Radix Lens is a Chrome extension that shows the binary, decimal, and hexadecimal forms of an integer as soon as you select it on a web page. For 8-bit values, you can see the bit positions and change how the bits are grouped.
 

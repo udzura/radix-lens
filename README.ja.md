@@ -1,6 +1,6 @@
 # Radix Lens
 
-[English](README.md)
+[English](README.md) · [プライバシーポリシー](PRIVACY.md)
 
 Web ページで整数を選択すると、その場で二進数・十進数・十六進数を見比べられる Chrome 拡張です。8 ビットの値は、ビット番号を見ながら区切り方を変えられます。
 
