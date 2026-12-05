@@ -7,7 +7,11 @@
     "activeTab",
     "scripting"
   ],
+  "icons": {
+    "128": "icons/radix-lens.png"
+  },
   "action": {
+    "default_icon": "icons/radix-lens.png",
     "default_title": "Enable Radix Lens on this page"
   },
   "background": {

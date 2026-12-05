@@ -36,3 +36,5 @@ On the Z80, opcode `0x21` is `LD HL, nn`. With `2+2+4` grouping, bits 5 and 4 fo
 No build step or dependency installation is required. Run `node --test` from the repository root to test integer conversion.
 
 After making changes, reload Radix Lens at `chrome://extensions`, then reload the page you’re testing on.
+
+To use the [anime-style icon](store-assets/icons/radix-lens-anime.png) locally, copy the `extension` folder, replace `icons/radix-lens.png` in that copy with the alternate PNG, and load the copied folder in Chrome.

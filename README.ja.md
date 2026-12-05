@@ -36,3 +36,5 @@ Z80 の `0x21` は `LD HL, nn` です。`2+2+4` にすると、HL を選ぶビ�
 ビルドや依存パッケージのインストールは不要です。変換処理のテストはリポジトリのルートで `node --test` を実行します。
 
 拡張を変更したら、`chrome://extensions` で Radix Lens を再読み込みし、テストするページも再読み込みしてください。
+
+[アニメ調のアイコン](store-assets/icons/radix-lens-anime.png)を使う場合は、`extension` フォルダをコピーし、コピー先の `icons/radix-lens.png` をこの PNG で置き換えてから、コピー先のフォルダを Chrome に読み込んでください。
