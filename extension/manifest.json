@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Radix Lens",
+  "version": "0.1.0",
+  "description": "Select an integer to see its binary, decimal and hexadecimal forms.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Enable Radix Lens on this page"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "numbers.js",
+        "content.js"
+      ]
+    }
+  ]
+}
